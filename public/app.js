@@ -204,12 +204,14 @@ const DOM = {
   forecastRevenueVal: document.getElementById('forecastRevenueVal'),
   forecastSubText: document.getElementById('forecastSubText'),
 
-  // 5 Financial Stat Cards
+  // 4 Financial Stat Cards
   heroRevenueVal: document.getElementById('heroRevenueVal'),
   heroRevenueSub: document.getElementById('heroRevenueSub'),
+  heroGrossRemainingCard: document.getElementById('heroGrossRemainingCard'),
   heroGrossRemainingLabel: document.getElementById('heroGrossRemainingLabel'),
   heroGrossRemainingVal: document.getElementById('heroGrossRemainingVal'),
   heroGrossRemainingSub: document.getElementById('heroGrossRemainingSub'),
+  heroNetProfitCard: document.getElementById('heroNetProfitCard'),
   heroNetProfitBadge: document.getElementById('heroNetProfitBadge'),
   heroNetProfitVal: document.getElementById('heroNetProfitVal'),
   heroNetProfitSub: document.getElementById('heroNetProfitSub'),
@@ -827,18 +829,33 @@ function render() {
   if (DOM.heroRevenueVal) DOM.heroRevenueVal.textContent = fmt.rub(m.grossRevenue);
   if (DOM.heroRevenueSub) DOM.heroRevenueSub.textContent = `${m.dealsCount} ${pluralDeals(m.dealsCount)} по ${fmt.rub(state.dealCheck)}`;
 
-  // 2. Выручка за вычетом сервиса Call-Talk / Бюджет Call-Talk
+  // 2. Выручка за вычетом сервиса Call-Talk (АКЦЕНТ при включенной марже) / Бюджет Call-Talk
   if (state.marginEnabled) {
+    if (DOM.heroGrossRemainingCard) {
+      DOM.heroGrossRemainingCard.classList.add('highlight-green');
+    }
     if (DOM.heroGrossRemainingLabel) DOM.heroGrossRemainingLabel.textContent = 'Выручка за вычетом Call-Talk';
     if (DOM.heroGrossRemainingVal) DOM.heroGrossRemainingVal.textContent = fmt.rub(m.grossRemaining);
     if (DOM.heroGrossRemainingSub) DOM.heroGrossRemainingSub.textContent = 'Остаток на счете после оплаты сервиса';
   } else {
+    if (DOM.heroGrossRemainingCard) {
+      DOM.heroGrossRemainingCard.classList.remove('highlight-green');
+    }
     if (DOM.heroGrossRemainingLabel) DOM.heroGrossRemainingLabel.textContent = 'Бюджет Call-Talk';
     if (DOM.heroGrossRemainingVal) DOM.heroGrossRemainingVal.textContent = fmt.rub(m.totalBudget);
     if (DOM.heroGrossRemainingSub) DOM.heroGrossRemainingSub.textContent = `${fmt.rub(m.fixTotal)} фикс + ${m.leadsCount} лидов`;
   }
 
-  // 3. Чистая прибыль (сверх ВСЕХ затрат или за вычетом Call-Talk) — АКЦЕНТ
+  // 3. Чистая прибыль (спокойная белая карточка при включенной марже, акцент при выключенной)
+  if (DOM.heroNetProfitCard) {
+    if (state.marginEnabled) {
+      DOM.heroNetProfitCard.classList.remove('highlight-green');
+      DOM.heroNetProfitCard.classList.add('muted-profit-card');
+    } else {
+      DOM.heroNetProfitCard.classList.remove('muted-profit-card');
+      DOM.heroNetProfitCard.classList.toggle('highlight-green', m.netProfit >= 0);
+    }
+  }
   if (DOM.heroNetProfitVal) {
     DOM.heroNetProfitVal.textContent = `${m.netProfit >= 0 ? '+' : ''}${fmt.rub(m.netProfit)}`;
     DOM.heroNetProfitVal.style.color = m.netProfit >= 0 ? '#059669' : '#DC2626';

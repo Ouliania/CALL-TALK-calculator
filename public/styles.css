@@ -991,10 +991,49 @@ input:checked + .slider::before {
   transition: all 0.2s ease;
 }
 
-.fin-stat-col.highlight-net-profit {
+.fin-stat-col.highlight-green {
   background: #ECFDF5;
   border: 1px solid #10B981;
   box-shadow: 0 2px 10px rgba(16, 185, 129, 0.12);
+}
+
+.fin-stat-col.highlight-green .fin-stat-label {
+  color: #047857;
+}
+
+.fin-stat-col.highlight-green .fin-stat-val-huge {
+  color: #059669;
+  font-size: 17.5px;
+}
+
+.fin-stat-col.highlight-green .fin-stat-sub {
+  color: #065F46;
+  font-weight: 600;
+}
+
+.fin-stat-col.highlight-green .net-profit-badge {
+  background: #10B981;
+  color: #FFFFFF;
+  border-color: #10B981;
+}
+
+.fin-stat-col.muted-profit-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+}
+
+.fin-stat-col.muted-profit-card .fin-stat-label {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.fin-stat-col.muted-profit-card .fin-stat-val-huge {
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.fin-stat-col.muted-profit-card .fin-stat-sub {
+  color: var(--text-muted);
 }
 
 .fin-stat-label-row {
@@ -1017,10 +1056,11 @@ input:checked + .slider::before {
 }
 
 .net-profit-badge {
-  font-size: 8.5px;
-  font-weight: 800;
-  background: #10B981;
-  color: #FFFFFF;
+  font-size: 8px;
+  font-weight: 700;
+  background: #F1F5F9;
+  color: #64748B;
+  border: 1px solid #E2E8F0;
   padding: 1.5px 5px;
   border-radius: 4px;
   letter-spacing: 0.4px;
